@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Trabajos Realizados - Andes Solar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">
+    <img src="images/logo.jpeg" class="logo">
+  </a>
+</header>
+
+<section class="galeria-page">
+  <h1>Trabajos Realizados</h1>
+
+  <div class="galeria-grid">
+
+    <!-- IMAGENES -->
+    <img src="images/trabajos4.jpeg">
+    <img src="images/trabajos5.jpeg">
+    <img src="images/trabajos6.jpeg">
+    <img src="images/trabajos7.jpeg">
+    <img src="images/trabajos8.jpeg">
+    <img src="images/trabajos9.jpeg">
+    <img src="images/trabajos10.jpeg">
+    <img src="images/trabajos11.jpeg">
+    <img src="images/trabajos12.png">
+    <img src="images/trabajos13.jpeg">
+    <img src="images/trabajos14.jpeg">
+    <img src="images/trabajos15.jpeg">
+    <img src="images/trabajos16.jpeg">
+    <img src="images/trabajos17.jpeg">
+    <img src="images/trabajos18.jpeg">
+    <img src="images/trabajos19.jpeg">
+    <img src="images/trabajos20.jpeg">
+
+  </div>
+</section>
+<div id="lightbox" class="lightbox">
+  <span class="cerrar">×</span>
+
+  <span class="prev">&#10094;</span>
+  <span class="next">&#10095;</span>
+
+  <img class="lightbox-img" id="lightbox-img">
+</div>
+<script>
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const cerrar = document.querySelector(".cerrar");
+const prev = document.querySelector(".prev");
+const next = document.querySelector(".next");
+
+const imagenes = document.querySelectorAll(".galeria-grid img");
+let index = 0;
+
+// Abrir imagen
+imagenes.forEach((img, i) => {
+    img.addEventListener("click", () => {
+        index = i;
+        mostrarImagen();
+        lightbox.style.display = "block";
+    });
+});
+
+// Mostrar imagen actual
+function mostrarImagen() {
+    lightboxImg.src = imagenes[index].src;
+}
+
+// Cerrar
+cerrar.addEventListener("click", () => {
+    lightbox.style.display = "none";
+});
+
+// Click afuera
+lightbox.addEventListener("click", (e) => {
+    if (e.target !== lightboxImg &&
+        e.target !== prev &&
+        e.target !== next) {
+        lightbox.style.display = "none";
+    }
+});
+
+// Flechas
+prev.addEventListener("click", () => {
+    index = (index - 1 + imagenes.length) % imagenes.length;
+    mostrarImagen();
+});
+
+next.addEventListener("click", () => {
+    index = (index + 1) % imagenes.length;
+    mostrarImagen();
+});
+
+
+// 👉 Swipe en celular
+let startX = 0;
+
+lightbox.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+});
+
+lightbox.addEventListener("touchend", (e) => {
+    let endX = e.changedTouches[0].clientX;
+
+    if (startX - endX > 50) {
+        // swipe izquierda
+        index = (index + 1) % imagenes.length;
+        mostrarImagen();
+    }
+
+    if (endX - startX > 50) {
+        // swipe derecha
+        index = (index - 1 + imagenes.length) % imagenes.length;
+        mostrarImagen();
+    }
+});
+</script>
+</body>
+</html>
